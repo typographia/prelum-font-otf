@@ -8,7 +8,8 @@ repository = "https://github.com/typographia/prelum-font-otf"
 rust-version = "1.80"
 
 [dependencies]
-prelum-type1 = { git = "https://github.com/typographia/prelum-type1.git", rev = "27f21b3dd644353069df840a6a47c630c92e1aa6"  }
+prelum-font = { git = "https://github.com/typographia/prelum-font.git", rev = "1d41487ef1decd88d54ecfdc7f71154757ed403b"  }
+prelum-type1 = { git = "https://github.com/typographia/prelum-type1.git", rev = "90ec38587701cad68bae7910882840913bda1d99"  }
 
 [lints.rust]
 unsafe_code = "forbid"

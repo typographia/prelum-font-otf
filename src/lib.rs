@@ -27,10 +27,13 @@
 mod cff;
 mod cmap;
 mod glyf;
+mod math;
+mod metrics;
 mod names;
 mod sfnt;
 mod type2;
 
+pub use metrics::{scale_units, OtfFont};
 pub use prelum_type1::{Outline, Path, Scaled, Segment};
 
 use core::fmt;
@@ -76,6 +79,8 @@ pub struct Font {
     names: Vec<(Box<[u8]>, u16)>,
     /// Where the shapes are.
     outlines: Outlines,
+    /// The MATH table, when the font has a usable one.
+    math: Option<math::Math>,
 }
 
 /// The outline table the font has.
@@ -155,6 +160,13 @@ impl Font {
         names.resize(usize::from(num_glyphs), None);
         let names = sfnt::name_index(names);
 
+        // A MATH table is optional, and a malformed one does not make the
+        // font unreadable: it makes it a font without math parameters, which
+        // xetex treats the same way (isOpenTypeMathFont is false).
+        let math = directory
+            .find(data, b"MATH")
+            .and_then(|table| math::Math::parse(table).ok());
+
         Ok(Font {
             data: data.to_vec(),
             directory,
@@ -163,6 +175,7 @@ impl Font {
             number_of_h_metrics,
             names,
             outlines,
+            math,
         })
     }
 
@@ -182,6 +195,12 @@ impl Font {
     #[must_use]
     pub fn is_empty(&self) -> bool {
         self.num_glyphs == 0
+    }
+
+    /// The MATH table, when the font has one.
+    #[must_use]
+    pub(crate) fn math(&self) -> Option<&math::Math> {
+        self.math.as_ref()
     }
 
     /// The font program, as it was read.
