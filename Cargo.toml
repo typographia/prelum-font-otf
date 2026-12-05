@@ -1,14 +1,17 @@
 [package]
 name = "prelum-font-otf"
 description = "L2: OpenType fonts. The sfnt container, hmtx metrics, glyf and CFF outlines."
-version.workspace = true
-edition.workspace = true
-license.workspace = true
-repository.workspace = true
-rust-version.workspace = true
+version = "0.0.1"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/typographia/prelum-font-otf"
+rust-version = "1.80"
 
 [dependencies]
-prelum-type1 = { path = "../prelum-type1" }
+prelum-type1 = { git = "https://github.com/typographia/prelum-type1.git", rev = "27f21b3dd644353069df840a6a47c630c92e1aa6"  }
 
-[lints]
-workspace = true
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
